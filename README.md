@@ -1,2 +1,26 @@
 # SQL-Common-Table-Expressions-Revenue-analysis
-Revenue analysis by devices and continents
+## Опис проєкту
+
+Цей SQL-запит збирає аналітику за континентами та девайсами з використанням CTE (Common Table Expressions)
+
+Розраховується:
+- Загальний дохід (`revenue`)  
+- Дохід з мобільних та десктопних пристроїв  
+- Відсоток доходу від загального (`percent_revenue_from_total`)  
+- Кількість облікових записів та перевірених акаунтів  
+- Кількість сесій користувачів  
+
+Він об’єднує дані з таблиць **session_params**, **order**, **product**, **account_session** та **account**.
+
+---
+
+## Структура запиту
+
+Запит складається з чотирьох CTE (Common Table Expressions):
+
+1. **revenue_usd** – рахує дохід по континентах та по типу пристрою (mobile/desktop)  
+2. **percent_from_total** – обчислює відсоток доходу від загального доходу  
+3. **account_information** – збирає інформацію про акаунти та перевірені акаунти  
+4. **session_information** – підраховує кількість сесій по континентах  
+
+Фінальний SELECT об’єднує всі ці таблиці для отримання зведеної аналітики.
